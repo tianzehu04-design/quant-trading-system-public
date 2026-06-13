@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quant Trading System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Research Mode</p>
+          <h1>Quant Trading System</h1>
+        </div>
+        <div class="status-block">
+          <span class="status-dot"></span>
+          <span id="mode">Loading</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="toolbar">
+            <button id="refreshEverything">Refresh Everything</button>
+            <button id="liveCheck">Live Check</button>
+          </div>
+          <div id="busy" class="busy">Ready</div>
+        </header>
+
+        <section id="signals" class="view active">
+          <div class="metric-strip">
+            <div class="metric">
+              <span>Universe</span>
+              <strong id="watchlistCount">0</strong>
+            </div>
+            <div class="metric">
+              <span>Qualified</span>
+              <strong id="buyCount">0</strong>
+            </div>
+            <div class="metric">
+              <span>Filtered Out</span>
+              <strong id="blockCount">0</strong>
+            </div>
+          <div class="metric">
+            <span>Top Candidate</span>
+            <strong id="topStrategy">-</strong>
+          </div>
+          </div>
+          <div class="legend">
+            <span><b class="legend-dot blocked-dot"></b>Blocked: signal is not tradeable because a risk filter tripped.</span>
+            <span><b class="legend-dot low-dot"></b>Low: no earnings/headline warning found by the event-risk scan.</span>
+          </div>
+          <section class="data-panel" aria-label="Data freshness">
+            <div>
+              <strong>Data Status</strong>
+              <span id="dataStatus">Checking data dates</span>
+            </div>
+            <p>Refresh Everything updates stale market data, adaptive signals, and delayed provider quotes. Strategy validation uses the latest cached walk-forward run; broker quotes still win before any real order.</p>
+          </section>
+          <section class="action-panel" aria-label="Plain trading action plan">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow dark">Plain English</p>
+                <h2>Recommended Research Portfolio</h2>
+              </div>
+              <span id="actionSummary">Checking signals</span>
+            </div>
+            <div class="allocation-controls">
+              <label>
+                Buying power
+                <input id="buyingPower" type="number" min="0" step="100" value="25000" />
+              </label>
+              <label>
+                Plan
+                <select id="riskProfile">
+                  <option value="balanced">Balanced</option>
+                  <option value="conservative">Conservative</option>
+                  <option value="aggressive">Aggressive paper</option>
+                </select>
+              </label>
+            </div>
+            <div id="allocationPlan" class="allocation-plan"></div>
+            <div id="actionPlan" class="action-plan"></div>
+          </section>
+          <div id="signalGrid" class="signal-grid"></div>
+        </section>
+
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
